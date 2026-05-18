@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tahir Keshikov — Mechanical Engineering Researcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0818;
+    --surface: #130f22;
+    --surface2: #1a1530;
+    --accent: #8b5cf6;
+    --accent2: #c084fc;
+    --accent3: #e879f9;
+    --gold: #f0abfc;
+    --text: #f1eeff;
+    --muted: #7c6fa0;
+    --border: rgba(139,92,246,0.2);
+    --glow: rgba(139,92,246,0.08);
+    --pill-grad: linear-gradient(135deg, #c026d3, #7c3aed);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── GRID LINES ── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(139,92,246,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139,92,246,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── CURSOR GLOW ── */
+  .cursor-glow {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 70%);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: left 0.4s ease, top 0.4s ease;
+    z-index: 1;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    background: rgba(8,12,16,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    gap: 4rem;
+  }
+
+  .hero-left { position: relative; }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    border: 1px solid rgba(192,132,252,0.35);
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent2);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    animation: fadeUp 0.8s 0.1s ease both;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    animation: fadeUp 0.8s 0.2s ease both;
+    margin-bottom: 2rem;
+  }
+
+  .hero-desc {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 480px;
+    animation: fadeUp 0.8s 0.3s ease both;
+    margin-bottom: 3rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 2.2rem;
+    background: var(--pill-grad);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 100px;
+    border: none;
+    transition: all 0.25s;
+    box-shadow: 0 4px 24px rgba(192,38,211,0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(192,38,211,0.45);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 2.2rem;
+    border: 1.5px solid rgba(139,92,246,0.5);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 100px;
+    transition: all 0.25s;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent2);
+    color: var(--accent2);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 20px rgba(139,92,246,0.2);
+  }
+
+  /* ── SOCIAL ICON BUTTONS ── */
+  .social-icons {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .social-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(139,92,246,0.35);
+    background: rgba(139,92,246,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+
+  .social-btn:hover {
+    border-color: var(--accent2);
+    background: rgba(192,132,252,0.15);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 16px rgba(139,92,246,0.3);
+  }
+
+  .social-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+
+  /* ── HERO PHOTO ── */
+  .hero-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    animation: fadeIn 1.2s 0.3s ease both;
+  }
+
+  .photo-frame {
+    position: relative;
+    width: 360px;
+    height: 420px;
+  }
+
+  .photo-frame::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+    border-radius: 4px;
+    z-index: 0;
+  }
+
+  .photo-frame::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: -20px;
+    bottom: -20px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    z-index: -1;
+  }
+
+  .photo-frame img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 3px;
+    filter: grayscale(20%) contrast(1.05);
+  }
+
+  .photo-badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 1rem 1.25rem;
+    border-radius: 4px;
+    z-index: 2;
+    min-width: 160px;
+  }
+
+  .photo-badge-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .photo-badge-val {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--accent2);
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    display: flex;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    position: relative;
+    z-index: 2;
+  }
+
+  .stat-item {
+    flex: 1;
+    padding: 2rem 3rem;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--text);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-num span { color: var(--accent); }
+
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── SECTION COMMON ── */
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 7rem 4rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .about-research {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    margin-top: 2rem;
+  }
+
+  .about-research-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .about-research p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  .about-text p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-text strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 2.5rem;
+  }
+
+  .info-cell {
+    background: var(--surface);
+    padding: 1.25rem 1.5rem;
+  }
+
+  .info-cell-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .info-cell-val {
+    font-size: 0.82rem;
+    color: var(--text);
+  }
+
+  /* ── EDUCATION & EXPERIENCE ── */
+  #experience { background: var(--surface); }
+
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0 0 3.5rem 2.5rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.5s ease;
+  }
+
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -2.5rem;
+    top: 0.35rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(139,92,246,0.6);
+  }
+
+  .timeline-date {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-org {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .timeline-org::before {
+    content: '';
+    width: 16px;
+    height: 1px;
+    background: var(--muted);
+  }
+
+  .timeline-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  .timeline-desc li {
+    list-style: none;
+    padding: 0.2rem 0;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .timeline-desc li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent2);
+    font-size: 0.75rem;
+  }
+
+  .tag-badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    background: rgba(74,158,255,0.1);
+    border: 1px solid rgba(74,158,255,0.2);
+    color: var(--accent);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    margin-top: 0.75rem;
+    margin-right: 0.3rem;
+  }
+
+  .exp-edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+
+  .col-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .col-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(0,212,170,0.2);
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .skill-card:hover { border-color: rgba(74,158,255,0.4); transform: translateY(-4px); }
+  .skill-card:hover::before { transform: scaleX(1); }
+
+  .skill-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .skill-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .skill-desc {
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .skill-level {
+    margin-top: 1.25rem;
+    height: 2px;
+    background: var(--surface2);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+
+  .skill-level-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 1px;
+    transition: width 1s ease;
+    width: 0;
+  }
+
+  .skill-level-fill.animated { }
+
+  /* Languages section */
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .lang-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+  }
+
+  .lang-flag {
+    font-size: 1.8rem;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .lang-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+
+  .lang-level {
+    font-size: 0.65rem;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--surface); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+
+  .contact-info h3 em { color: var(--gold); font-style: italic; }
+
+  .contact-info p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 2rem;
+  }
+
+  .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.8rem;
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  .contact-link-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(74,158,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  /* ── FORM ── */
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .form-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .form-input, .form-textarea {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0.9rem 1rem;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .form-input:focus, .form-textarea:focus { border-color: var(--accent); }
+  .form-input::placeholder, .form-textarea::placeholder { color: var(--muted); }
+
+  .form-textarea { resize: vertical; min-height: 140px; }
+
+  .form-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 1rem 2.5rem;
+    background: var(--pill-grad);
+    color: #fff;
+    border: none;
+    border-radius: 100px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    align-self: flex-start;
+    box-shadow: 0 4px 20px rgba(192,38,211,0.3);
+  }
+
+  .form-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(192,38,211,0.45);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 2;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-copy {
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  /* ── INTERESTS ── */
+  #interests { background: var(--surface); }
+
+  .interests-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .interest-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .interest-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+
+  .interest-card:hover { transform: translateY(-6px); border-color: rgba(74,158,255,0.35); }
+  .interest-card:hover::after { transform: scaleX(1); }
+
+  .interest-icon {
+    font-size: 2.2rem;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .interest-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+
+  .interest-desc {
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── DAD CARD ── */
+  .dad-card {
+    background: var(--bg);
+    border: 1px solid rgba(240,171,252,0.3);
+    border-radius: 12px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .dad-photo-wrap {
+    position: relative;
+    overflow: hidden;
+    min-height: 320px;
+  }
+
+  .dad-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    filter: saturate(1.1) contrast(1.02);
+    transition: transform 0.5s ease;
+  }
+
+  .dad-card:hover .dad-photo { transform: scale(1.03); }
+
+  .dad-photo-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(transparent, rgba(13,8,24,0.85));
+    font-size: 0.68rem;
+    color: rgba(240,171,252,0.8);
+    letter-spacing: 0.05em;
+  }
+
+  .dad-text {
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .dad-text h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .dad-text h3 em {
+    font-style: italic;
+  }
+
+  .dad-text p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 400px;
+  }
+
+  .dad-badge {
+    margin-top: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 1rem;
+    background: rgba(240,171,252,0.1);
+    border: 1px solid rgba(240,171,252,0.25);
+    color: var(--gold);
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border-radius: 100px;
+    width: fit-content;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    nav .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 7rem 2rem 3rem; text-align: center; }
+    .hero-right { display: none; }
+    .hero-cta { justify-content: center; }
+    .section-inner { padding: 5rem 2rem; }
+    .exp-edu-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .interests-grid { grid-template-columns: 1fr 1fr; }
+    .dad-card { flex-direction: column; text-align: center; padding: 2rem; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .lang-grid { grid-template-columns: repeat(3, 1fr); }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .stats-bar { flex-wrap: wrap; }
+    .stat-item { flex: 1 1 50%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">T<span>.</span>Keshikov</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#interests">Interests</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">MEXT Scholar · Keio University · Tokyo</div>
+    <h1 class="hero-name">Hi, I'm<br><em>Tahir</em></h1>
+    <p class="hero-role">Researcher · Engineer · Proud Dad</p>
+    <p class="hero-desc">
+      Mechanical Engineering researcher at Keio University — exploring how methane hydrate can reshape the future of clean energy storage. Driven by curiosity, shaped by 4 countries, fuelled by coffee and my kid.
+    </p>
+    <div class="hero-cta">
+      <div class="cta-buttons">
+        <a href="Tahir_Keshikov_CV.pdf" download="Tahir_Keshikov_CV.pdf" class="btn-primary">
+          <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download CV
+        </a>
+        <a href="#experience" class="btn-outline">View Research</a>
+      </div>
+      <div class="social-icons">
+        <a href="mailto:taheer2526@gmail.com" class="social-btn" title="Send Email">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/tahir-keshikov" target="_blank" class="social-btn" title="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="#contact" class="social-btn" title="Contact">
+          <svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="photo-frame">
+      <img src="tahir_headshot.jpg" alt="Tahir Keshikov" style="object-position: center center;">
+      <div class="photo-badge">
+        <div class="photo-badge-label">Currently at</div>
+        <div class="photo-badge-val">Keio University</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num">5<span>+</span></span>
+    <span class="stat-label">Languages Spoken</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">4<span>+</span></span>
+    <span class="stat-label">Years Experience</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">2<span>×</span></span>
+    <span class="stat-label">Scholarship Recipient</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">3<span>+</span></span>
+    <span class="stat-label">Countries Worked In</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About Me</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <div class="about-research">
+          <span class="about-research-tag">Current Research Focus</span>
+          <p>Storage of natural gas using <strong>methane hydrate methods</strong>, conducted under the supervision of Professor Ryo Ohmura at Keio University's Department of Mechanical Engineering. This work addresses critical challenges in clean energy storage and distribution.</p>
+        </div>
+        <div class="info-grid">
+          <div class="info-cell">
+            <div class="info-cell-label">Location</div>
+            <div class="info-cell-val">Tokyo, Japan</div>
+          </div>
+          <div class="info-cell">
+            <div class="info-cell-label">Degree</div>
+            <div class="info-cell-val">M.Eng Mechanical</div>
+          </div>
+          <div class="info-cell">
+            <div class="info-cell-label">Scholarship</div>
+            <div class="info-cell-val">MEXT / Kawasaki HI</div>
+          </div>
+          <div class="info-cell">
+            <div class="info-cell-label">Email</div>
+            <div class="info-cell-val">taheer2526@gmail.com</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <p>
+          I am a <strong>research student in Mechanical Engineering</strong> at Keio University, Tokyo, supported by the prestigious MEXT (Monbukagakusho) scholarship. My academic journey began at Tokai University, where I earned my Bachelor's in Electric-Electronic Engineering with a Kawasaki Heavy Industries scholarship.
+        </p>
+        <p>
+          Beyond the laboratory, I have gained international professional experience — from managing B2B wholesale sales in Doha, Qatar, to operating precision machinery and coordinating government tenders in Turkmenistan. This breadth has shaped my ability to <strong>bridge technical expertise with real-world applications</strong>.
+        </p>
+        <p>
+          I am passionate about the intersection of <strong>AI and mechanical engineering systems</strong> — an area I believe holds transformative potential. When I'm not in the lab, you'll find me on the mat training BJJ, on the football pitch, or running the streets of Tokyo with my son in mind.
+        </p>
+
+        <!-- About photo — smiling, human, warm -->
+        <div style="margin-top:2rem; position:relative; border-radius:8px; overflow:hidden; border:1px solid var(--border);">
+          <img src="tahir_headshot.jpg" alt="Tahir Keshikov" style="width:100%; height:220px; object-fit:cover; object-position:center 15%; display:block; filter:saturate(1.05);">
+          <div style="position:absolute;bottom:0;left:0;right:0;padding:0.75rem 1rem;background:linear-gradient(transparent,rgba(13,8,24,0.9));font-size:0.68rem;color:var(--accent2);letter-spacing:0.08em;">
+            Tahir Keshikov · MEXT Scholar · Keio University, Tokyo
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE & EDUCATION -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Education & Experience</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="exp-edu-grid">
+
+      <!-- Education -->
+      <div>
+        <div class="col-label">Education</div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">Apr 2025 – Present</div>
+            <div class="timeline-title">Research Student, M.Eng</div>
+            <div class="timeline-org">Keio University, Tokyo</div>
+            <ul class="timeline-desc">
+              <li>Methane hydrate gas storage research</li>
+              <li>Supervised by Prof. Ryo Ohmura</li>
+              <li>MEXT Government Scholarship</li>
+            </ul>
+            <span class="tag-badge">Hydrate Tech</span>
+            <span class="tag-badge">Energy Storage</span>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">Apr 2018 – Apr 2022</div>
+            <div class="timeline-title">B.Eng, Electric-Electronic Engineering</div>
+            <div class="timeline-org">Tokai University, Tokyo</div>
+            <ul class="timeline-desc">
+              <li>GPA 3.0 · Kawasaki Heavy Industries Scholarship</li>
+              <li>Research: Installation of Bifacial Solar Panels in Desert Areas — analysed albedo effects and rear-side irradiance gains to optimise energy yield in high-reflectivity desert environments</li>
+              <li>Evaluated tilt angles, ground clearance, and row spacing for maximum bifacial gain factor</li>
+              <li>Compared bifacial vs monofacial panel performance under simulated desert conditions</li>
+            </ul>
+            <span class="tag-badge">Bifacial PV</span>
+            <span class="tag-badge">Solar Energy</span>
+            <span class="tag-badge">Desert Systems</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Work -->
+      <div>
+        <div class="col-label">Work Experience</div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2023 – 2024</div>
+            <div class="timeline-title">Wholesale Sales Manager</div>
+            <div class="timeline-org">Trading Power Supplement, Doha, Qatar</div>
+            <ul class="timeline-desc">
+              <li>Identified new business opportunities across the GCC market</li>
+              <li>Developed B2B sales strategies and client portfolios</li>
+              <li>Negotiated and closed international sales contracts</li>
+            </ul>
+            <span class="tag-badge">B2B Sales</span>
+            <span class="tag-badge">Qatar</span>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">Prior to 2023</div>
+            <div class="timeline-title">Technical Operator</div>
+            <div class="timeline-org">EI "Ak Merdem", Ashgabat, Turkmenistan</div>
+            <ul class="timeline-desc">
+              <li>Operated CNC cutting and laser machines</li>
+              <li>Sourced and evaluated equipment for government tenders</li>
+              <li>Coordinated procurement for commercial contracts</li>
+            </ul>
+            <span class="tag-badge">CNC / Laser</span>
+            <span class="tag-badge">Procurement</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Skills & Languages</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card" data-level="35">
+        <span class="skill-icon">🐍</span>
+        <div class="skill-name">Python</div>
+        <div class="skill-desc">Basic scripting and data handling. Exploring ML libraries and automation for engineering applications.</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:35%"></div></div>
+      </div>
+      <div class="skill-card" data-level="80">
+        <span class="skill-icon">📐</span>
+        <div class="skill-name">AutoCAD</div>
+        <div class="skill-desc">2D and 3D technical drawing for mechanical and structural design applications.</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-card" data-level="55">
+        <span class="skill-icon">🤖</span>
+        <div class="skill-name">AI & Claude</div>
+        <div class="skill-desc">Passionate about artificial intelligence and large language models. Actively exploring Claude and AI tools for engineering and research workflows.</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:55%"></div></div>
+      </div>
+      <div class="skill-card" data-level="30">
+        <span class="skill-icon">🌐</span>
+        <div class="skill-name">Networking Basics</div>
+        <div class="skill-desc">Foundational understanding of computer networks, TCP/IP, protocols, and network architecture concepts.</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:30%"></div></div>
+      </div>
+      <div class="skill-card" data-level="30">
+        <span class="skill-icon">🐧</span>
+        <div class="skill-name">Linux</div>
+        <div class="skill-desc">Basic command-line proficiency in Linux environments — file system navigation, scripting, and system operations.</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:30%"></div></div>
+      </div>
+      <div class="skill-card" data-level="28">
+        <span class="skill-icon">🗄️</span>
+        <div class="skill-name">MySQL</div>
+        <div class="skill-desc">Basic database knowledge — writing queries, managing tables, and understanding relational data structures.</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:28%"></div></div>
+      </div>
+      <div class="skill-card" data-level="85">
+        <span class="skill-icon">🔬</span>
+        <div class="skill-name">Research Methods</div>
+        <div class="skill-desc">Experimental design, lab protocols, and academic research in thermodynamics and hydrate systems.</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-card" data-level="75">
+        <span class="skill-icon">🤝</span>
+        <div class="skill-name">Project Coordination</div>
+        <div class="skill-desc">International project management, tender sourcing, cross-cultural team coordination.</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:75%"></div></div>
+      </div>
+    </div>
+
+    <div class="lang-grid">
+      <div class="lang-card">
+        <span class="lang-flag">🇷🇺</span>
+        <div class="lang-name">Russian</div>
+        <div class="lang-level">Native</div>
+      </div>
+      <div class="lang-card">
+        <span class="lang-flag">🇹🇲</span>
+        <div class="lang-name">Turkmen</div>
+        <div class="lang-level">Native</div>
+      </div>
+      <div class="lang-card">
+        <span class="lang-flag">🇬🇧</span>
+        <div class="lang-name">English</div>
+        <div class="lang-level">Fluent</div>
+      </div>
+      <div class="lang-card">
+        <span class="lang-flag">🇯🇵</span>
+        <div class="lang-name">Japanese</div>
+        <div class="lang-level">Intermediate</div>
+      </div>
+      <div class="lang-card">
+        <span class="lang-flag">🇹🇷</span>
+        <div class="lang-name">Turkish</div>
+        <div class="lang-level">Intermediate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERESTS -->
+<section id="interests">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Beyond the Lab</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="interests-grid">
+      <div class="interest-card">
+        <span class="interest-icon">🥋</span>
+        <div class="interest-name">Brazilian Jiu-Jitsu</div>
+        <div class="interest-desc">Training BJJ — learning the art of leverage, patience, and problem-solving on the mat. A martial art that rewards technical thinking.</div>
+      </div>
+      <div class="interest-card">
+        <span class="interest-icon">⚽</span>
+        <div class="interest-name">Football</div>
+        <div class="interest-desc">A lifelong passion for the beautiful game. Playing and following football across multiple countries and cultures.</div>
+      </div>
+      <div class="interest-card">
+        <span class="interest-icon">🏃</span>
+        <div class="interest-name">Running</div>
+        <div class="interest-desc">Regular runner — using the roads of Tokyo to clear the mind, build endurance, and stay sharp inside and outside the lab.</div>
+      </div>
+      <div class="interest-card">
+        <span class="interest-icon">💪</span>
+        <div class="interest-name">Fitness</div>
+        <div class="interest-desc">Committed to physical and mental fitness as a foundation for high performance in research and in life.</div>
+      </div>
+    </div>
+
+    <!-- Dad Card -->
+    <div class="dad-card">
+      <div class="dad-photo-wrap">
+        <img src="tahir_dad.jpg" alt="Tahir with his child under cherry blossoms in Tokyo" class="dad-photo">
+        <div class="dad-photo-caption">🌸 Inokashira Park, Tokyo · Cherry Blossom Season</div>
+      </div>
+      <div class="dad-text">
+        <h3>The Best Job<br>in the <em>World</em></h3>
+        <p>
+          Across every country I've lived in, every scholarship I've earned, every lab I've worked in — nothing comes close to this. Being a <strong style="color: var(--gold);">Dad</strong> is my greatest title, my most important research, and my deepest source of drive.
+        </p>
+        <p style="margin-top: 0.85rem;">
+          That little person under the cherry blossoms is the reason I cross oceans, learn languages, and push through every hard day. <em style="color: var(--gold);">He is my why.</em>
+        </p>
+        <div class="dad-badge">⭐ Proud Father · #1 Priority · Always</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Get in Touch</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Let's start a<br><em>conversation</em></h3>
+        <p>Whether you're interested in my research, potential collaboration, or just want to connect — I'm always happy to hear from you.</p>
+        <div class="contact-links">
+          <a href="mailto:taheer2526@gmail.com" class="contact-link">
+            <div class="contact-link-icon" style="background:rgba(234,67,53,0.15);">
+              <svg viewBox="0 0 24 24" style="width:18px;height:18px;"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#EA4335"/></svg>
+            </div>
+            taheer2526@gmail.com — click to email
+          </a>
+          <a href="https://linkedin.com/in/tahir-keshikov" target="_blank" rel="noopener" class="contact-link">
+            <div class="contact-link-icon" style="background:rgba(10,102,194,0.15);">
+              <svg viewBox="0 0 24 24" style="width:18px;height:18px;" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </div>
+            linkedin.com/in/tahir-keshikov — opens LinkedIn
+          </a>
+          <a href="Tahir_Keshikov_CV.pdf" download="Tahir_Keshikov_CV.pdf" class="contact-link">
+            <div class="contact-link-icon" style="background:rgba(139,92,246,0.15);">
+              <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:var(--accent2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            Download CV (PDF)
+          </a>
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-input" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="your@email.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <input type="text" class="form-input" placeholder="Research inquiry, collaboration...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell me about your interest..."></textarea>
+        </div>
+        <button type="submit" class="form-submit" id="submitBtn">
+          Send Message →
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">T. KESHIKOV</div>
+  <div class="footer-copy">© 2025 · Keio University · Tokyo, Japan</div>
+</footer>
+
+<script>
+  // Cursor glow
+  const glow = document.getElementById('cursorGlow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  // Scroll reveal for timeline items
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 120);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.timeline-item').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = 'linear-gradient(135deg, #7c3aed, #6d28d9)';
+    setTimeout(() => {
+      btn.textContent = 'Send Message →';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
